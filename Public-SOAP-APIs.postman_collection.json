@@ -1,0 +1,181 @@
+{
+  "info": {
+    "_postman_id": "135c23ec-fe73-4408-ae18-6b4c12c1067e",
+    "name": "Public SOAP APIs",
+    "description": "This is a collection of different SOAP APIs that are completley public and do not require any authentication, making it easier for consumers to play with and understand what APIs are all about by seeing the many different ways in which APIs can be used.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26792883"
+  },
+  "item": [
+    {
+      "name": "Book ISBN Numbers",
+      "item": [
+        {
+          "name": "Is Valid ISBN13 Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseXml = pm.response.text();",
+                  "const json = xml2Json(responseXml);",
+                  "const body = json[\"soap:Envelope\"][\"soap:Body\"];",
+                  "const result = body[\"m:IsValidISBN13Response\"][\"m:IsValidISBN13Result\"];",
+                  "",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Content-Type header exists\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.exist);",
+                  "pm.test(\"Content-Type is XML\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/xml\"));",
+                  "pm.test(\"Response has Content-Length header\", () => pm.expect(pm.response.headers.get(\"Content-Length\")).to.exist);",
+                  "pm.test(\"Response time is less than 5000ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "",
+                  "pm.test(\"Response body is not empty\", () => pm.expect(responseXml).to.not.be.empty);",
+                  "pm.test(\"Response contains SOAP Envelope\", () => pm.expect(responseXml).to.include(\"soap:Envelope\"));",
+                  "pm.test(\"Response contains IsValidISBN13Result\", () => pm.expect(responseXml).to.include(\"IsValidISBN13Result\"));",
+                  "pm.test(\"Response does not contain SOAP Fault\", () => pm.expect(responseXml).to.not.include(\"soap:Fault\"));",
+                  "pm.test(\"ISBN13 result is true for valid ISBN\", () => pm.expect(result).to.eql(\"true\"));",
+                  "",
+                  "console.log(\"ISBN13 result:\", result);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>978-0-19-852663-6</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>\n"
+            },
+            "url": {
+              "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+              "protocol": "http",
+              "host": [
+                "webservices",
+                "daehosting",
+                "com"
+              ],
+              "path": [
+                "services",
+                "isbnservice.wso"
+              ]
+            },
+            "description": "The test is done by calculation on the first 12 digits and compare the result with the checksum number at the end. You have to pass a 13 digits number."
+          },
+          "response": []
+        },
+        {
+          "name": "Is Valid ISBN10 Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseXml = pm.response.text();",
+                  "const json = xml2Json(responseXml);",
+                  "const body = json[\"soap:Envelope\"][\"soap:Body\"];",
+                  "const result = body[\"m:IsValidISBN10Response\"][\"m:IsValidISBN10Result\"];",
+                  "",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Content-Type header exists\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.exist);",
+                  "pm.test(\"Content-Type is XML\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/xml\"));",
+                  "pm.test(\"Response has Content-Length header\", () => pm.expect(pm.response.headers.get(\"Content-Length\")).to.exist);",
+                  "pm.test(\"Response time is less than 5000ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "",
+                  "pm.test(\"Response body is not empty\", () => pm.expect(responseXml).to.not.be.empty);",
+                  "pm.test(\"Response contains SOAP Envelope\", () => pm.expect(responseXml).to.include(\"soap:Envelope\"));",
+                  "pm.test(\"Response contains IsValidISBN10Result\", () => pm.expect(responseXml).to.include(\"IsValidISBN10Result\"));",
+                  "pm.test(\"Response does not contain SOAP Fault\", () => pm.expect(responseXml).to.not.include(\"soap:Fault\"));",
+                  "pm.test(\"ISBN10 result is true for valid ISBN\", () => pm.expect(result).to.eql(\"true\"));",
+                  "",
+                  "console.log(\"ISBN10 result:\", result);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN10 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>0-19-852663-6</sISBN>\n    </IsValidISBN10>\n  </soap:Body>\n</soap:Envelope>\n"
+            },
+            "url": {
+              "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+              "protocol": "http",
+              "host": [
+                "webservices",
+                "daehosting",
+                "com"
+              ],
+              "path": [
+                "services",
+                "isbnservice.wso"
+              ]
+            },
+            "description": "The test is done by calculation on the first 9 digits and compare the result with the checksum number at the end. You have to pass a 10 digits number or 8 digits and an X."
+          },
+          "response": []
+        }
+      ],
+      "description": "SOAP APIs for book ISBN numbers.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
