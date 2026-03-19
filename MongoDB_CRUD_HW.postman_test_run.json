@@ -1,0 +1,250 @@
+{
+	"id": "18cac203-09d1-4a14-b1bf-c7e1c27d0e62",
+	"name": "MongoDB CRUD HW",
+	"timestamp": "2026-03-19T12:22:48.459Z",
+	"collection_id": "26792883-d5a94016-ab83-4ee7-b791-d4062052d212",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 13,
+	"delay": "200",
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-03-19T12:22:46.131Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "a4b42770-95ed-4bd9-9cbf-42dff50d3a82",
+			"name": "insertOne",
+			"url": "http://localhost:3000/action/insertOne",
+			"time": 56,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status 201 - Created": true,
+				"insertedId exists": true
+			},
+			"testPassFailCounts": {
+				"Status 201 - Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"insertedId exists": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				56
+			],
+			"allTests": [
+				{
+					"Status 201 - Created": true,
+					"insertedId exists": true
+				}
+			]
+		},
+		{
+			"id": "a28830d0-d386-4bd6-8425-5337e691ddb9",
+			"name": "findOne",
+			"url": "http://localhost:3000/action/findOne",
+			"time": 46,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"Document found with correct email": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Document found with correct email": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				46
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"Document found with correct email": true
+				}
+			]
+		},
+		{
+			"id": "16e64d40-244c-4014-91c0-ad769b395cd8",
+			"name": "updateOne",
+			"url": "http://localhost:3000/action/updateOne",
+			"time": 50,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"Document updated (modifiedCount = 1)": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Document updated (modifiedCount = 1)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				50
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"Document updated (modifiedCount = 1)": true
+				}
+			]
+		},
+		{
+			"id": "473e0519-1ff8-4f74-8106-d00f7a8e6bd9",
+			"name": "deleteOne",
+			"url": "http://localhost:3000/action/deleteOne",
+			"time": 49,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"Document deleted (deletedCount = 1)": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Document deleted (deletedCount = 1)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				49
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"Document deleted (deletedCount = 1)": true
+				}
+			]
+		},
+		{
+			"id": "8645ead9-6b20-4ba3-bb8c-70b112f1d167",
+			"name": "find - all with limit",
+			"url": "http://localhost:3000/action/find",
+			"time": 46,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"Returns array of documents": true,
+				"Limit works - max 5 documents": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Returns array of documents": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Limit works - max 5 documents": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				46
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"Returns array of documents": true,
+					"Limit works - max 5 documents": true
+				}
+			]
+		},
+		{
+			"id": "ee657f0b-ab6c-4731-a833-967b17927c02",
+			"name": "find - filter by role",
+			"url": "http://localhost:3000/action/find",
+			"time": 45,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"All returned documents have role USER": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All returned documents have role USER": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				45
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"All returned documents have role USER": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 292,
+	"collection": {
+		"requests": [
+			{
+				"id": "a4b42770-95ed-4bd9-9cbf-42dff50d3a82",
+				"method": "POST"
+			},
+			{
+				"id": "a28830d0-d386-4bd6-8425-5337e691ddb9",
+				"method": "POST"
+			},
+			{
+				"id": "16e64d40-244c-4014-91c0-ad769b395cd8",
+				"method": "POST"
+			},
+			{
+				"id": "473e0519-1ff8-4f74-8106-d00f7a8e6bd9",
+				"method": "POST"
+			},
+			{
+				"id": "8645ead9-6b20-4ba3-bb8c-70b112f1d167",
+				"method": "POST"
+			},
+			{
+				"id": "ee657f0b-ab6c-4731-a833-967b17927c02",
+				"method": "POST"
+			}
+		]
+	}
+}

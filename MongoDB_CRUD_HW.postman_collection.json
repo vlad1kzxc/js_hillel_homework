@@ -1,0 +1,337 @@
+{
+	"info": {
+		"_postman_id": "d5a94016-ab83-4ee7-b791-d4062052d212",
+		"name": "MongoDB CRUD HW",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26792883"
+	},
+	"item": [
+		{
+			"name": "insertOne",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 201 - Created\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"insertedId exists\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json).to.have.property(\"insertedId\");\r",
+							"    pm.collectionVariables.set(\"insertedId\", json.insertedId);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"document\": {\r\n    \"email\": \"postman.test@gmail.com\",\r\n    \"password\": \"hash_postman999\",\r\n    \"role\": \"USER\",\r\n    \"createdAt\": { \"$date\": \"2025-01-01T00:00:00Z\" }\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/insertOne",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"insertOne"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "findOne",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Document found with correct email\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.document).to.not.be.null;\r",
+							"    pm.expect(json.document.email).to.eql(\"postman.test@gmail.com\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"filter\": { \"email\": \"postman.test@gmail.com\" }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/findOne",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"findOne"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "updateOne",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Document updated (modifiedCount = 1)\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.modifiedCount).to.eql(1);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"filter\": { \"email\": \"postman.test@gmail.com\" },\r\n  \"update\": { \"$set\": { \"role\": \"MANAGER\" } }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/updateOne",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"updateOne"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteOne",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Document deleted (deletedCount = 1)\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.deletedCount).to.eql(1);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"filter\": { \"email\": \"postman.test@gmail.com\" }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/deleteOne",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"deleteOne"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "find - all with limit",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Returns array of documents\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.documents).to.be.an(\"array\");\r",
+							"    pm.expect(json.documents.length).to.be.greaterThan(0);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Limit works - max 5 documents\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.documents.length).to.be.at.most(5);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"filter\": {},\r\n  \"limit\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"find"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "find - filter by role",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"All returned documents have role USER\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.documents).to.be.an(\"array\");\r",
+							"    json.documents.forEach(function (doc) {\r",
+							"        pm.expect(doc.role).to.eql(\"USER\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"collection\": \"Users\",\r\n  \"filter\": { \"role\": \"USER\" },\r\n  \"limit\": 10\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/action/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"action",
+						"find"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": ""
+		},
+		{
+			"key": "insertedId",
+			"value": ""
+		}
+	]
+}
